@@ -2,21 +2,13 @@ services:
   - type: web
     name: mota-traders
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install -r backend/requirements.txt
     startCommand: uvicorn app.main:app --app-dir backend --host 0.0.0.0 --port $PORT
     healthCheckPath: /api/health
-    disk:
-      name: mota-traders-data
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
       - key: MOTA_ENV
         value: production
-      - key: MOTA_DB_PATH
-        value: /var/data/mota.db
-      - key: MOTA_UPLOAD_DIR
-        value: /var/data/uploads
       - key: MOTA_ADMIN_USER
         sync: false
       - key: MOTA_ADMIN_PASSWORD
