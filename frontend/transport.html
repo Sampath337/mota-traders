@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transport | Mota Traders</title>
+  <meta name="description" content="Animal and cattle feed sales and DCM transportation services from Mota Traders.">
+  <meta name="theme-color" content="#07251a">
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;700&family=Anek+Telugu:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
+</head>
+<body data-title-key="truckTitle">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/images/logo.svg" alt="" width="44" height="44">
+        <span><b data-i18n="brand">Mota Traders</b><small data-i18n="tagline">Feed, Fleet &amp; Logistics</small></span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="feed.html" data-i18n="navFeed">Animal Feed</a>
+        <a href="transport.html" data-i18n="navTransport">Transport</a>
+        <a href="index.html#about" data-i18n="navAbout">About Us</a>
+        <a href="index.html#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-i18n-label="language">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-label="menu">&#9776;</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="page-head"><div class="wrap"><h1 data-i18n="bookTitle"></h1><p data-i18n="bookText"></p></div></div>
+    <div class="wrap shop">
+      <form id="booking-form" class="form" novalidate>
+        <div class="field location-field">
+          <label for="from" data-i18n="fFrom"></label>
+          <input id="from" name="from" type="text" maxlength="100" aria-describedby="err-from" placeholder="Search or enter pickup place">
+          <button type="button" class="map-choice-btn" id="use-location">📍 <span data-i18n="useLocation">Use my current location</span></button>
+          <button type="button" class="map-choice-btn" id="choose-from">🗺️ <span data-i18n="chooseFromMap">Choose pickup on map</span></button>
+          <span class="error" id="err-from" aria-live="polite"></span>
+        </div>
+        <div class="field location-field">
+          <label for="to" data-i18n="fTo"></label>
+          <input id="to" name="to" type="text" maxlength="100" aria-describedby="err-to" placeholder="Search or enter destination">
+          <button type="button" class="map-choice-btn" id="choose-to">📍 <span data-i18n="chooseToMap">Choose destination on map</span></button>
+          <span class="error" id="err-to" aria-live="polite"></span>
+        </div>
+        <div class="field ">
+          <label for="date" data-i18n="fDate"></label>
+          <input id="date" name="date" type="date" aria-describedby="err-date">
+          <span class="error" id="err-date" aria-live="polite"></span>
+        </div>
+        <div class="field ">
+          <label for="goods" data-i18n="fGoods"></label>
+          <input id="goods" name="goods" type="text" maxlength="100" aria-describedby="err-goods">
+          <span class="error" id="err-goods" aria-live="polite"></span>
+        </div>
+        <div class="field ">
+          <label for="weight" data-i18n="fWeight"></label>
+          <input id="weight" name="weight" type="number" min="0" step="any" inputmode="decimal" aria-describedby="err-weight">
+          <span class="error" id="err-weight" aria-live="polite"></span>
+        </div>
+        <div class="field">
+          <label for="unit" data-i18n="unit"></label>
+          <select id="unit" name="unit"><option value="kg" data-i18n="kg"></option><option value="tonnes" data-i18n="tonnes"></option></select>
+        </div>
+        <div class="field ">
+          <label for="name" data-i18n="fName"></label>
+          <input id="name" name="name" type="text" maxlength="60" autocomplete="name" aria-describedby="err-name">
+          <span class="error" id="err-name" aria-live="polite"></span>
+        </div>
+        <div class="field ">
+          <label for="phone" data-i18n="fPhone"></label>
+          <input id="phone" name="phone" type="tel" maxlength="16" autocomplete="tel" aria-describedby="err-phone">
+          <span class="error" id="err-phone" aria-live="polite"></span>
+        </div>
+        <div class="field wide">
+          <label for="notes" data-i18n="fNotes"></label>
+          <textarea id="notes" name="notes" rows="3" maxlength="300"></textarea>
+        </div>
+        <div class="field wide"><button type="submit" class="btn" data-i18n="send"></button></div>
+        <div class="done wide" id="booking-done" role="status" hidden>
+          <p data-i18n="doneText"></p>
+          <a class="btn" id="wa-link" target="_blank" rel="noopener" data-i18n="openWhatsapp"></a>
+        </div>
+      </form>
+      <div class="contact-list" id="contact-list"></div>
+    </div>
+  </main>
+  <script src="assets/js/config.js?v=3"></script>
+  <script src="assets/js/i18n.js?v=6"></script>
+  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/transport.js?v=5"></script>
+</body>
+</html>

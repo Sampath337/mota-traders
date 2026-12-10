@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Animal Feed | Mota Traders</title>
+  <meta name="description" content="Animal and cattle feed sales and DCM transportation services from Mota Traders.">
+  <meta name="theme-color" content="#07251a">
+  <link rel="icon" href="assets/images/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Latin:wght@400;600;700&family=Anek+Telugu:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=10">
+</head>
+<body data-title-key="feedTitle">
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="header">
+    <div class="wrap">
+      <a class="brand" href="index.html">
+        <img src="assets/images/logo.svg" alt="" width="44" height="44">
+        <span><b data-i18n="brand">Mota Traders</b><small data-i18n="tagline">Feed, Fleet &amp; Logistics</small></span>
+      </a>
+      <nav class="nav" id="site-nav">
+        <a href="index.html" data-i18n="navHome">Home</a>
+        <a href="feed.html" data-i18n="navFeed">Animal Feed</a>
+        <a href="transport.html" data-i18n="navTransport">Transport</a>
+        <a href="index.html#about" data-i18n="navAbout">About Us</a>
+        <a href="index.html#contact" data-i18n="navContact">Contact</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Language" data-i18n-label="language">
+        <button type="button" data-lang="en" aria-pressed="true" lang="en">EN</button>
+        <button type="button" data-lang="te" aria-pressed="false" lang="te">తెలుగు</button>
+      </div>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu" data-i18n-label="menu">&#9776;</button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="page-head"><div class="wrap"><h1 data-i18n="productsTitle"></h1><p data-i18n="productsText"></p></div></div>
+    <div class="wrap shop">
+      <div class="tools">
+        <div class="chips">
+          <button type="button" data-filter="all" aria-pressed="true" data-i18n="catAll"></button>
+          <button type="button" data-filter="cattle" aria-pressed="false" data-i18n="catCattle"></button>
+          <button type="button" data-filter="fish" aria-pressed="false" data-i18n="catFish"></button>
+          <button type="button" data-filter="hens" aria-pressed="false" data-i18n="catHens"></button>
+        </div>
+        <input type="search" id="search" data-i18n-label="searchLabel">
+      </div>
+      <p id="no-results" data-i18n="noResults" hidden></p>
+      <ul class="products" id="product-grid"></ul>
+    </div>
+
+    <button type="button" class="cart-launcher" id="cart-launcher" aria-haspopup="dialog">
+      <span aria-hidden="true">🛒</span>
+      <span data-i18n="cart">Cart</span>
+      <b id="cart-count" aria-label="0">0</b>
+    </button>
+
+    <dialog class="product-dialog" id="product-dialog">
+      <div class="dialog-actions"><button type="button" class="back-btn" id="product-back" data-i18n="back">← Back</button></div>
+      <div id="product-detail"></div>
+    </dialog>
+
+    <dialog class="cart-dialog" id="cart-dialog">
+      <div class="cart-head">
+        <h2 data-i18n="cartTitle">Your cart</h2>
+        <button type="button" class="close-btn" id="cart-close" data-i18n-label="close">×</button>
+      </div>
+      <div id="cart-items"></div>
+      <div class="cart-footer" id="cart-footer" hidden>
+        <button type="button" class="btn" id="delivery-btn" data-i18n="delivery">Delivery</button>
+      </div>
+    </dialog>
+
+    <dialog class="delivery-dialog" id="delivery-dialog">
+      <div class="cart-head">
+        <h2 data-i18n="deliveryTitle">Delivery details</h2>
+        <button type="button" class="close-btn" id="delivery-close" data-i18n-label="close">×</button>
+      </div>
+      <form class="delivery-form" id="delivery-form" novalidate>
+        <div class="field">
+          <label for="delivery-name" data-i18n="deliveryName">Name</label>
+          <input id="delivery-name" name="name" autocomplete="name" required>
+          <span class="error" id="delivery-name-error" hidden data-i18n="errRequired"></span>
+        </div>
+        <div class="field">
+          <label for="delivery-phone" data-i18n="deliveryPhone">Phone number</label>
+          <input id="delivery-phone" name="phone" type="tel" autocomplete="tel" inputmode="numeric" required>
+          <span class="error" id="delivery-phone-error" hidden data-i18n="errPhone"></span>
+        </div>
+        <div class="field wide">
+          <label for="delivery-address" data-i18n="deliveryAddress">Destination address</label>
+          <textarea id="delivery-address" name="address" rows="3" required></textarea>
+          <span class="error" id="delivery-address-error" hidden data-i18n="errRequired"></span>
+        </div>
+        <button type="submit" class="btn wide" data-i18n="continueWhatsapp">Continue on WhatsApp</button>
+      </form>
+    </dialog>
+  </main>
+  <script src="assets/js/config.js?v=3"></script>
+  <script src="assets/js/i18n.js?v=6"></script>
+  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/products.js?v=5"></script>
+  <script src="assets/js/feed.js?v=7"></script>
+</body>
+</html>
