@@ -28,20 +28,20 @@ else:
     ADMIN_PASSWORD = environ.get("MOTA_ADMIN_PASSWORD", "mota321")
 
 SEED_PRODUCTS = [
-    ("cattle", "Patanjali Gokhadiyam", "పతంజలి గోఖాద్యం"),
-    ("cattle", "Patanjali Silver Mama", "పతంజలి సిల్వర్ మామా"),
-    ("cattle", "Pesaru (Green Gram)", "పెసరు"),
-    ("cattle", "Kandi (Pigeon Pea)", "కంది"),
-    ("cattle", "Pathi (Cotton)", "పత్తి"),
-    ("cattle", "Tavudu (Rice Bran)", "తవుడు"),
-    ("cattle", "Godhuma (Wheat)", "గోధుమ"),
-    ("fish", "Growel Fish Feed 6 mm", "గ్రోవెల్ చేపల దాణా 6 mm"),
-    ("fish", "Growel Fish Feed 7 mm", "గ్రోవెల్ చేపల దాణా 7 mm"),
-    ("fish", "Growel Fish Feed 8 mm", "గ్రోవెల్ చేపల దాణా 8 mm"),
-    ("fish", "Growel Fish Feed 9 mm", "గ్రోవెల్ చేపల దాణా 9 mm"),
-    ("fish", "Growel Fish Feed 10 mm", "గ్రోవెల్ చేపల దాణా 10 mm"),
-    ("fish", "Growel Fish Feed 11 mm", "గ్రోవెల్ చేపల దాణా 11 mm"),
-    ("hens", "Layer Powder", "లేయర్ పౌడర్"),
+    ("cattle", "Patanjali Gokhadiyam", "పతంజలి గోఖాద్యం", "assets/uploads/patanjali-gokhadiyam.jpg", "50kg", "1500"),
+    ("cattle", "Patanjali Silver Mama", "పతంజలి సిల్వర్ మామా", "https://patanjaligramodhyognyas.com/images/home-products/9-Silver%20Mawa.png", "50kg", "1600"),
+    ("cattle", "Pesaru (Green Gram)", "పెసరు", "assets/uploads/pesaru-green-gram.jpeg", "50kg", "1200"),
+    ("cattle", "Kandi (Pigeon Pea)", "కంది", "https://5.imimg.com/data5/SELLER/Default/2020/11/TM/OJ/XC/1877837/cattle-feed-500x500.jpg", "50kg", "1500"),
+    ("cattle", "Pathi (Cotton)", "పత్తి", "assets/uploads/pathi-cotton.jpeg", "45kg", "2100"),
+    ("cattle", "Tavudu (Rice Bran)", "తవుడు", "assets/uploads/tavudu-rice-bran.jpg", "50kg", "2000"),
+    ("cattle", "Godhuma (Wheat)", "గోధుమ", "assets/uploads/godhuma-wheat-direct.jpg", "50kg", "2000"),
+    ("fish", "Growel Fish Feed 6 mm", "గ్రోవెల్ చేపల దాణా 6 mm", "assets/uploads/growel-fish-feed.jpg", "20kg", "2000"),
+    ("fish", "Growel Fish Feed 7 mm", "గ్రోవెల్ చేపల దాణా 7 mm", "assets/uploads/growel-fish-feed.jpg", "20kg", "2000"),
+    ("fish", "Growel Fish Feed 8 mm", "గ్రోవెల్ చేపల దాణా 8 mm", "assets/uploads/growel-fish-feed.jpg", "20kg", "2000"),
+    ("fish", "Growel Fish Feed 9 mm", "గ్రోవెల్ చేపల దాణా 9 mm", "assets/uploads/growel-fish-feed.jpg", "20kg", "2000"),
+    ("fish", "Growel Fish Feed 10 mm", "గ్రోవెల్ చేపల దాణా 10 mm", "assets/uploads/growel-fish-feed.jpg", "20kg", "2000"),
+    ("fish", "Growel Fish Feed 11 mm", "గ్రోవెల్ చేపల దాణా 11 mm", "assets/uploads/growel-fish-feed.jpg", "20kg", "2000"),
+    ("hens", "Layer Powder", "లేయర్ పౌడర్", "assets/uploads/layer-powder.jpeg", "50", "2000"),
 ]
 
 
@@ -66,11 +66,31 @@ def init_db():
             active INTEGER NOT NULL DEFAULT 1
         )
     """)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS app_migrations (
+            version TEXT PRIMARY KEY
+        )
+    """)
     if conn.execute("SELECT COUNT(*) FROM products").fetchone()[0] == 0:
         conn.executemany(
-            "INSERT INTO products (category, en, te) VALUES (?, ?, ?)",
+            "INSERT INTO products (category, en, te, image, weight, price) VALUES (?, ?, ?, ?, ?, ?)",
             SEED_PRODUCTS,
         )
+    migration = "seed-product-details-v1"
+    if not conn.execute(
+        "SELECT 1 FROM app_migrations WHERE version = ?", (migration,)
+    ).fetchone():
+        conn.executemany("""
+            UPDATE products
+            SET image = CASE WHEN image = '' THEN ? ELSE image END,
+                weight = CASE WHEN weight = '' THEN ? ELSE weight END,
+                price = CASE WHEN price = '' THEN ? ELSE price END
+            WHERE category = ? AND en = ?
+        """, [
+            (image, weight, price, category, en)
+            for category, en, _te, image, weight, price in SEED_PRODUCTS
+        ])
+        conn.execute("INSERT INTO app_migrations (version) VALUES (?)", (migration,))
     conn.commit()
     conn.close()
 
